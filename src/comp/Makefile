@@ -45,8 +45,9 @@ BUILDDIR=$(TOP)/build
 # Parsec
 PARSEC_HS = ../Parsec
 
-# Have Makefile avoid Homebrew's install of tcl on Mac
+# TCL
 ifeq ($(OSTYPE), Darwin)
+# Have Makefile avoid Homebrew's install of tcl on Mac
 TCL_VER  = $(shell echo 'puts [info tclversion]' | /usr/bin/tclsh)
 ITCL_VER = $(shell echo 'puts [package require Itcl]' | /usr/bin/tclsh)
 ITK_VER  = $(shell echo 'catch {puts [package require Itk]};exit' | /usr/bin/wish)
@@ -55,7 +56,6 @@ TCL_VER  = $(shell echo 'puts [info tclversion]' | tclsh)
 ITCL_VER = $(shell echo 'puts [package require Itcl]' | tclsh)
 ITK_VER  = $(shell echo 'catch {puts [package require Itk]};exit' | xvfb-run -a /usr/bin/wish)
 endif
-
 TCL_HS    = ../vendor/htcl
 TCL_ARGS  = -L$(TCL_HS) $(shell pkg-config --silence-errors --cflags-only-I tcl tk || echo -I/usr/include/tcl)
 TCL_LIBS  = -ltcl$(TCL_VER) -ltk$(TCL_VER) -litcl$(ITCL_VER) \
@@ -63,6 +63,12 @@ TCL_LIBS  = -ltcl$(TCL_VER) -ltk$(TCL_VER) -litcl$(ITCL_VER) \
 ifeq ($(OSTYPE), Darwin)
 TCL_ARGS += -I$(shell xcrun --show-sdk-path)/System/Library/Frameworks/Tk.framework/Headers
 TCL_LIBS += -L"$(shell dirname $(shell $(FIND) /System/Library/Tcl -type f -name libitcl$(ITCL_VER).dylib))"
+endif
+
+# TK
+TK_LIBS = -litk$(ITK_VER) $(shell pkg-config --libs x11 fontconfig xft)
+ifeq ($(OSTYPE), Darwin)
+TK_ARGS = -L"$(shell dirname $(shell $(FIND) /System/Library/Tcl -type f -name libitk$(ITK_VER).dylib))"
 endif
 
 # STP
@@ -88,13 +94,7 @@ ifeq ($(OSTYPE), Linux)
 BSCBUILDLIBS += -lpthread
 endif
 
-EXTRAWISHLIBS = $(shell pkg-config --libs fontconfig xft)
-
-WISHFLAGS = -litk$(ITK_VER) $(shell pkg-config --libs x11)
-WISHFLAGS += $(EXTRAWISHLIBS)
-ifeq ($(OSTYPE), Darwin)
-WISHFLAGS += -L"$(shell dirname $(shell $(FIND) /System/Library/Tcl -type f -name libitk$(ITK_VER).dylib))"
-endif
+WISHFLAGS=$(TK_ARGS) $(TK_LIBS)
 
 # -----
 # GHC
