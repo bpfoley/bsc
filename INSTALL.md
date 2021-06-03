@@ -1,6 +1,6 @@
 # Compiling BSC from source
 
-Source code for the Bluespec toolchain can currently be built on Linux
+The Bluespec toolchain can currently be built from source on Linux
 and MacOS. It may compile for other flavors of Unix, but likely will need
 additional if/else blocks in source code or Makefiles.
 
@@ -12,7 +12,7 @@ The core of BSC is written in Haskell, with some libraries in C/C++.
 
 The following sections describe the requirements and commands for building
 BSC.  Running the build commands will result in the creation of a directory
-(named 'inst' by default) that contains an _installation_ of BSC.  This
+(named `inst` by default) that contains an _installation_ of BSC.  This
 directory can be moved to anywhere on your system, but it is best for the
 files to remain in their relative positions within the directory.
 
@@ -32,7 +32,7 @@ your `PATH`:
     $ export PATH=/opt/tools/bsc/latest/bin:$PATH
 
 These executables will make use of other files found within the `inst`
-directory, locating them relatively from the `bin` directory.  That is
+directory, locating them relative to the `bin` directory.  That is
 why the directory must be kept together.
 
 If you are packaging BSC for an OS (for example, into a `.deb` or `.rpm`
@@ -179,7 +179,7 @@ If you wish, you can install into another location by assigning the variable
 
 However, note that the `clean` target will delete the `PREFIX` directory!
 
-An unoptimized, debug, or profiling build can be done using one of:
+Unoptimized, debug, or profiling builds can be done using one of:
 
     $ make BSC_BUILD=NOOPT
     $ make BSC_BUILD=DEBUG
@@ -195,7 +195,7 @@ The Makefile in `examples/smoke_test` shows how you can point the default
 NC-Verilog & NCsim (Cadence), ModelSim (Mentor), and CVC.
 
 Many people also use [Verilator][] to compile and simulate `bsc`-generated
-Verilog -- but you must write your own C++ harness for your design in order to
+Verilog, but you must write your own C++ harness for your design in order to
 use it.
 
 [Verilator]: https://www.veripool.org/wiki/verilator
